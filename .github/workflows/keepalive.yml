@@ -1,0 +1,13 @@
+name: Keep Emergent Alive
+on:
+  schedule:
+    - cron: '*/5 * * * *'  # Every 5 minutes
+  workflow_dispatch:  # Manual trigger option
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Ping Emergent URL
+      run: |
+        curl -s -f "${{ secrets.EMERGENT_URL }}" || echo "Ping failed, retrying..."
+        curl -s -f "${{ secrets.EMERGENT_URL }}/health" || true  # Extra endpoint if exists
